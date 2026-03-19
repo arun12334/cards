@@ -19,10 +19,12 @@ body{
   background: linear-gradient(135deg,#fce3d4,#f8f2e7,#f3d1c4);
   font-family: Georgia, serif;
   overflow:hidden;
+  position: relative; /* ✅ important */
 }
 
 /* ✨ Floating light blobs */
-body::before, body::after{
+body::before, 
+body::after{
   content:"";
   position:absolute;
   width:300px;
@@ -30,6 +32,9 @@ body::before, body::after{
   background: radial-gradient(circle, rgba(255,100,100,0.4), transparent);
   filter: blur(80px);
   animation: float 6s infinite alternate;
+  
+  pointer-events: none; /* ✅ FIX: allows button clicks */
+  z-index: 0; /* keep behind */
 }
 
 body::after{
@@ -55,6 +60,9 @@ body::after{
   max-width:400px;
   width:100%;
   animation: fadeIn 1s ease;
+
+  position: relative;
+  z-index: 1; /* ✅ bring above blobs */
 }
 
 /* Title */
@@ -72,12 +80,18 @@ body::after{
   margin-top:12px;
   transition:0.3s;
   letter-spacing:1px;
+  cursor:pointer; /* ✅ better UX */
 }
 
-/* Hover effect */
+/* Hover */
 .btn-lang:hover{
   transform:scale(1.08);
   box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+/* Tap feedback (mobile) */
+.btn-lang:active{
+  transform:scale(0.95);
 }
 
 /* Button styles */
